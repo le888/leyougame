@@ -3,43 +3,85 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>leyougame | Games and privacy policies</title>
-<style>
-* {box-sizing:border-box}
-body {margin:0;background:#f6fbf9;color:#103b34;font:1.075rem/1.55 system-ui,sans-serif}
-main {width:min(48rem,88%);margin:clamp(3rem,12vh,8rem) auto}
-h1 {font-size:clamp(2.5rem,8vw,4.25rem);line-height:1.1;letter-spacing:-.045em;margin:0 0 3rem}
-h2 {font-size:1.1rem;color:#43665d;font-weight:500;margin:0 0 1rem}
-a {display:flex;align-items:center;gap:1.5rem;padding:1.75rem 0;
-   border-block:1px solid #b5d2c9;color:inherit;text-decoration:none}
-a:hover .link {text-decoration-thickness:3px}
-a:focus-visible {outline:3px solid #b34311;outline-offset:6px}
-svg {width:6rem;flex:none}
-strong {font-size:clamp(1.1rem,4vw,1.45rem);line-height:1.3}
-.link {color:#0b644b;text-decoration:underline;text-underline-offset:.28rem;margin-left:auto;white-space:nowrap}
-@media(max-width:42rem){
- a {display:grid;grid-template-columns:4.1rem 1fr;gap:.55rem 1rem}
- svg {width:100%}
- .link {grid-column:2;margin:0}
-}
-</style>
+<title>leyougame — Cozy indie games</title>
+<meta name="description" content="Welcome to leyougame, a solo indie studio making cozy games for quiet moments. Discover Koi Beads and watch the gameplay trailer.">
+<link rel="canonical" href="https://le888.github.io/leyougame/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="leyougame — Cozy indie games">
+<meta property="og:description" content="Welcome to leyougame, a solo indie studio making cozy games for quiet moments. Discover Koi Beads and watch the gameplay trailer.">
+<meta property="og:image" content="https://le888.github.io/leyougame/assets/atelier.webp">
+<meta property="og:url" content="https://le888.github.io/leyougame/">
+<meta name="theme-color" content="#fffaf0">
+<link rel="icon" href="assets/mark.svg">
+<link rel="preload" href="assets/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/languages.js"></script>
+<script defer src="assets/site.js"></script>
 </head>
-<body>
+<body id="top" class="studio">
+<header class="site-head">
+ <div class="wrap bar">
+  <a class="brand" data-local href="./"><img src="assets/mark.svg" alt="" width="48" height="42">leyougame</a>
+  <nav aria-label="Main" id="nav"><a href="#top" data-t="home" class="active">Home</a><a href="#games" data-t="games">Games</a><a href="#studio" data-t="about">About</a></nav>
+  <details class="languages">
+   <summary aria-label="Language"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M2.5 12h19"/></svg><span>English</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+   <div><button lang="en">English</button><button lang="zh-Hans">简体中文</button><button lang="zh-Hant">繁體中文</button><button lang="ja">日本語</button><button lang="ko">한국어</button><button lang="es">Español</button><button lang="pt-BR">Português (Brasil)</button></div>
+  </details>
+  <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+ </div>
+</header>
 <main>
-<h1>leyougame</h1>
-<h2>Game privacy policies</h2>
-<a href="koi-beads/privacy/">
-<svg viewBox="0 0 110 50" fill="none" stroke-width="2.8" aria-hidden="true">
-<defs><pattern id="bead" patternUnits="userSpaceOnUse" width="10" height="10"><circle cx="5" cy="5" r="3.2" stroke="#dc531b"/></pattern>
-<pattern id="jade" patternUnits="userSpaceOnUse" width="10" height="10"><circle cx="5" cy="5" r="3.2" stroke="#77aa97"/></pattern></defs>
-<path fill="url(#bead)" d="M20 0h30v10h20v10h10v10H70v10H50v10H20V40H0V10h20Z M90 0h20v10h-10v30h10v10H90Z"/>
-<path fill="#f6fbf9" d="M20 10h20v30H20z M50 20h20v10H50z M10 20h10v10H10z"/>
-<path fill="url(#jade)" d="M20 10h20v30H20z M50 20h20v10H50z M80 20h10v10H80z"/>
-<circle cx="15" cy="25" r="3.2" stroke="#123f38"/>
-</svg>
-<strong>Koi Beads: Fuse Bead Art</strong>
-<span class="link">Privacy Policy</span>
-</a>
+<section class="hero" aria-labelledby="welcome">
+ <picture>
+  <source media="(max-width: 740px)" srcset="assets/atelier-mobile.webp">
+  <img fetchpriority="high" src="assets/atelier.webp" alt="" width="1942" height="809">
+ </picture>
+ <div class="wrap">
+  <div class="intro">
+   <h1 id="welcome"><span data-t="first">Cozy games,</span><br><span data-t="second">quiet moments.</span></h1>
+   <p data-t="intro">A one-person game studio making little worlds to unwind in, one tap at a time.</p>
+   <a class="btn" href="#games"><span data-t="explore">Explore our games</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></svg></a>
+  </div>
+ </div>
+ <svg class="wave" aria-hidden="true" viewBox="0 0 1440 40" preserveAspectRatio="none"><path d="M0 19Q146 40 375 21T800 19T1244 17Q1360 7 1440 16V40H0Z"/></svg>
+</section>
+<section class="section wrap" id="games">
+ <h2 class="center"><svg class="leaf" aria-hidden="true" viewBox="0 0 42 36"><path d="M35 26C33 12 29 5 17 2q0 17 18 24M28 28C21 18 11 17 2 21q9 12 26 7"/></svg><span data-t="our">Our games</span><svg class="leaf" aria-hidden="true" viewBox="0 0 42 36"><path d="M35 26C33 12 29 5 17 2q0 17 18 24M28 28C21 18 11 17 2 21q9 12 26 7"/></svg></h2>
+ <div class="feature">
+  <a class="cover trailer" href="assets/koi-beads.mp4" aria-haspopup="dialog">
+   <img src="assets/koi.webp" alt="" width="1680" height="945">
+   <span class="watch"><svg class="triangle" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4q0-2 2-1l13 8q1.6 1 0 2L8 21q-2 1-2-1Z"/></svg><span data-t="watch">Watch trailer</span><time datetime="PT28S">0:28</time></span>
+  </a>
+  <div class="description">
+   <div class="app"><img src="assets/koi-icon.webp" width="82" height="82" alt=""><div><h3>Koi Beads</h3><span>Fuse Bead Art</span></div></div>
+   <p data-t="pitch">Place colorful beads on a sunlit table. Finish the last spot and watch a koi swim away or a butterfly take flight.</p>
+   <div class="status"><i></i>Android <span data-t="progress">In development</span></div>
+   <a class="btn" href="koi-beads/" data-local><span data-t="discover">Discover Koi Beads</span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+  </div>
+ </div>
+</section>
+<section id="studio" class="tint">
+ <div class="wrap feature">
+  <div class="description">
+   <h2 data-t="studio">Inside the studio</h2>
+   <p data-t="note">Hi, I’m the developer behind leyougame. I make games for those few minutes when the tea is brewing or the house has finally gone quiet.</p>
+   <p data-t="note2">With Koi Beads, I wanted to bring the feel of a craft table to your phone, right down to the soft click of each bead.</p>
+  </div>
+  <img class="desk" src="assets/inside.webp" width="1536" height="1024" loading="lazy" alt="">
+ </div>
+</section>
 </main>
+<footer><div class="wrap foot">
+ <a class="brand" data-local href="./"><img src="assets/mark.svg" alt="" width="48" height="42">leyougame</a>
+ <span>© 2026 leyougame</span>
+ <a class="policy" href="koi-beads/privacy/" data-t="privacy">Koi Beads Privacy Policy</a>
+ <a href="#top" class="up" aria-label="Back to top"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 21V4m-7 7 7-7 7 7"/></svg></a>
+</div></footer>
+<dialog id="film" aria-label="Koi Beads trailer">
+ <button class="close" aria-label="Close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+ <video preload="none" controls playsinline poster="assets/craft.webp" data-src="assets/koi-beads.mp4">
+  <track kind="captions" src="assets/trailer-en.vtt" srclang="en" label="English">
+ </video>
+</dialog>
 </body>
 </html>
