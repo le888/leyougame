@@ -4,29 +4,36 @@ const all = selector => [...document.querySelectorAll(selector)];
 const menu = find('#menu');
 const nav = find('#nav');
 const picker = find('.languages');
-const params = new URLSearchParams(location.search);
-const locale = params.get('lang') || 'en';
+const {locale, requested, automatic} = siteLanguage.resolve();
 const options = all('.languages button');
-if (options.some(item => item.lang === locale)) {
-  const labels = translations[locale];
-  document.documentElement.lang = locale;
-  find('.languages summary span').textContent = options.find(item => item.lang === locale).textContent;
-  if (labels) {
-    all('[data-t]').forEach(el => { el.textContent = labels[el.dataset.t]; });
-    all('[data-alt]').forEach(el => { el.alt = labels[el.dataset.alt]; });
-    all('[data-local]').forEach(el => { el.search = '?lang=' + locale; });
-    find('.policy').hash = locale;
-  }
+const labels = translations[locale];
+document.documentElement.lang = locale;
+find('.languages summary span').textContent = options.find(item => item.lang === locale).textContent;
+if (labels) {
+  all('[data-t]').forEach(el => { el.textContent = labels[el.dataset.t]; });
+  all('[data-alt]').forEach(el => { el.alt = labels[el.dataset.alt]; });
+}
+// Keep automatic links language-neutral so recipients get their own browser language.
+if (requested) {
+  all('[data-local]').forEach(el => { el.search = '?lang=' + locale; });
+  find('.policy').hash = locale;
 }
 options.forEach(item => {
-  if (item.lang === locale) item.setAttribute('aria-current', 'true');
+  if (automatic ? !item.lang : item.lang === locale) item.setAttribute('aria-current', 'true');
   item.onclick = () => {
     picker.open = false;
+    siteLanguage.save(item.lang);
     const url = new URL(location.href);
-    if (item.lang === 'en') url.searchParams.delete('lang');
-    else url.searchParams.set('lang', item.lang);
-    location.href = url.href;
+    if (item.lang) url.searchParams.set('lang', item.lang);
+    else url.searchParams.delete('lang');
+    if (url.href === location.href) location.reload();
+    else location.href = url.href;
   };
+});
+addEventListener('pageshow', event => {
+  if (!event.persisted) return;
+  const current = siteLanguage.resolve();
+  if (current.locale !== locale || current.automatic !== automatic) location.reload();
 });
 function toggleMenu(open) {
   menu.setAttribute('aria-expanded', String(open));

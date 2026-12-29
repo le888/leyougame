@@ -1,5 +1,6 @@
 const translations = {
   "zh-Hans": {
+    "automatic": "跟随浏览器",
     "home": "首页",
     "games": "游戏",
     "about": "工作室",
@@ -29,6 +30,7 @@ const translations = {
     "finale": "看看最后一颗拼豆落下后，会发生什么。"
   },
   "zh-Hant": {
+    "automatic": "跟隨瀏覽器",
     "home": "首頁",
     "games": "遊戲",
     "about": "工作室",
@@ -58,6 +60,7 @@ const translations = {
     "finale": "看看最後一顆拼豆落下後，會發生什麼。"
   },
   "ja": {
+    "automatic": "ブラウザに合わせる",
     "home": "ホーム",
     "games": "ゲーム",
     "about": "スタジオ",
@@ -87,6 +90,7 @@ const translations = {
     "finale": "最後の一粒を置くと、何が起こるでしょう。"
   },
   "ko": {
+    "automatic": "브라우저 설정 따르기",
     "home": "홈",
     "games": "게임",
     "about": "스튜디오",
@@ -116,6 +120,7 @@ const translations = {
     "finale": "마지막 비즈를 놓으면 어떤 일이 일어날까요?"
   },
   "es": {
+    "automatic": "Usar el navegador",
     "home": "Inicio",
     "games": "Juegos",
     "about": "Estudio",
@@ -145,6 +150,7 @@ const translations = {
     "finale": "Descubre qué pasa al colocar la última cuenta."
   },
   "pt-BR": {
+    "automatic": "Usar o navegador",
     "home": "Início",
     "games": "Jogos",
     "about": "Estúdio",

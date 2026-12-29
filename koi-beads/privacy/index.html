@@ -13,7 +13,9 @@ nav {display:flex;flex-wrap:wrap;gap:0 1rem;font-size:1rem}
 a {padding:.5rem 0;color:#0b644b;text-underline-offset:.24em}
 a:focus-visible {outline:3px solid #b34311;outline-offset:2px}
 article {scroll-margin-top:12rem}
-article:not(:last-child):not(:target), article:target ~ article {display:none}
+main:not(.localized) article:not(:last-child):not(:target),
+main:not(.localized) article:target ~ article {display:none}
+nav [aria-current] {font-weight:700}
 h1,h2 {line-height:1.2;text-wrap:balance;color:#103b34}
 h1 {margin:2.25rem 0 .6rem;font-size:clamp(2rem,6vw,3.25rem);letter-spacing:-.035em}
 h2 {margin:2rem 0 .6rem;font-size:1.35rem}
@@ -21,6 +23,7 @@ p {margin:0}
 .publisher {color:#3b6258;font-size:1rem;text-wrap:balance}
 @media print {body {background:white;font-size:11pt} nav {display:none} h2 {break-after:avoid}}
 </style>
+<script defer src="../../assets/locale.js" blocking="render"></script>
 </head>
 <body>
 <header><svg viewBox="0 0 110 50" width="78" fill="none" stroke-width="2.8" aria-hidden="true"><circle cx="25" cy="5" r="3.2" stroke="#dc531b"/><circle cx="35" cy="5" r="3.2" stroke="#dc531b"/><circle cx="45" cy="5" r="3.2" stroke="#dc531b"/><circle cx="95" cy="5" r="3.2" stroke="#dc531b"/><circle cx="105" cy="5" r="3.2" stroke="#dc531b"/><circle cx="5" cy="15" r="3.2" stroke="#dc531b"/><circle cx="15" cy="15" r="3.2" stroke="#dc531b"/><circle cx="25" cy="15" r="3.2" stroke="#77aa97"/><circle cx="35" cy="15" r="3.2" stroke="#77aa97"/><circle cx="45" cy="15" r="3.2" stroke="#77aa97"/><circle cx="55" cy="15" r="3.2" stroke="#dc531b"/><circle cx="65" cy="15" r="3.2" stroke="#dc531b"/><circle cx="95" cy="15" r="3.2" stroke="#dc531b"/><circle cx="5" cy="25" r="3.2" stroke="#dc531b"/><circle cx="15" cy="25" r="3.2" stroke="#123f38"/><circle cx="25" cy="25" r="3.2" stroke="#77aa97"/><circle cx="35" cy="25" r="3.2" stroke="#77aa97"/><circle cx="45" cy="25" r="3.2" stroke="#dc531b"/><circle cx="55" cy="25" r="3.2" stroke="#dc531b"/><circle cx="65" cy="25" r="3.2" stroke="#77aa97"/><circle cx="75" cy="25" r="3.2" stroke="#dc531b"/><circle cx="85" cy="25" r="3.2" stroke="#dc531b"/><circle cx="95" cy="25" r="3.2" stroke="#77aa97"/><circle cx="5" cy="35" r="3.2" stroke="#dc531b"/><circle cx="15" cy="35" r="3.2" stroke="#dc531b"/><circle cx="25" cy="35" r="3.2" stroke="#77aa97"/><circle cx="35" cy="35" r="3.2" stroke="#77aa97"/><circle cx="45" cy="35" r="3.2" stroke="#77aa97"/><circle cx="55" cy="35" r="3.2" stroke="#dc531b"/><circle cx="65" cy="35" r="3.2" stroke="#dc531b"/><circle cx="95" cy="35" r="3.2" stroke="#dc531b"/><circle cx="25" cy="45" r="3.2" stroke="#dc531b"/><circle cx="35" cy="45" r="3.2" stroke="#dc531b"/><circle cx="45" cy="45" r="3.2" stroke="#dc531b"/><circle cx="95" cy="45" r="3.2" stroke="#dc531b"/><circle cx="105" cy="45" r="3.2" stroke="#dc531b"/></svg> Koi Beads</header>
@@ -159,5 +162,30 @@ p {margin:0}
 <h2>Contact us about privacy</h2>
 <p>For privacy questions or access, correction or deletion requests, email leyougame using App support on this game’s Google Play listing. We use and retain your email address and message only as needed to respond or meet legal obligations. No photos or saves are needed.</p>
 </article></main>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  if (typeof siteLanguage === 'undefined') return;
+  const links = document.querySelectorAll('nav a[lang]');
+  function showPolicy() {
+    const {locale} = siteLanguage.resolve(location.hash.slice(1));
+    document.documentElement.lang = locale;
+    document.querySelector('main').classList.add('localized');
+    document.querySelectorAll('article').forEach(article => { article.hidden = article.lang !== locale; });
+    document.title = document.querySelector('article:not([hidden]) h1').textContent + ' | Koi Beads: Fuse Bead Art';
+    links.forEach(link => {
+      if (link.lang === locale) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  links.forEach(link => {
+    link.addEventListener('click', event => {
+      if (!event.ctrlKey && !event.metaKey && !event.shiftKey) siteLanguage.save(link.lang);
+    });
+  });
+  window.addEventListener('hashchange', showPolicy);
+  window.addEventListener('pageshow', showPolicy);
+  showPolicy();
+});
+</script>
 </body>
 </html>
