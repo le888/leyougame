@@ -362,3 +362,63 @@ Object.assign(translations["pt-BR"], {
   "second": "novas aventuras.",
   "intro": "Um estúdio de uma pessoa só: de momentos tranquilos de criação a aventuras em alto-mar."
 });
+
+Object.assign(translations["zh-Hans"], {
+  "navalModes": "探索主线战役",
+  "navalMain": "主线玩法",
+  "navalOther": "其他挑战",
+  "navalMobilePeek": "横屏触控界面预览",
+  "navalCapDispatch": "触屏派舰",
+  "navalCapMenu": "当前主菜单",
+  "navalGalleryText": "截图来自开发版本：触控驾驶为移动端布局模拟预览，海图、菜单和造船厂为共用界面展示，尚未全部核实为手机真机截图。"
+});
+
+Object.assign(translations["zh-Hant"], {
+  "navalModes": "探索主線戰役",
+  "navalMain": "主線玩法",
+  "navalOther": "其他挑戰",
+  "navalMobilePeek": "橫屏觸控介面預覽",
+  "navalCapDispatch": "觸控派艦",
+  "navalCapMenu": "目前主選單",
+  "navalGalleryText": "截圖來自開發版本：觸控駕駛為行動端版面模擬預覽，海圖、選單與造船廠為共用介面展示，尚未全部核實為手機實機截圖。"
+});
+
+Object.assign(translations["ja"], {
+  "navalModes": "キャンペーンを探索",
+  "navalMain": "メインキャンペーン",
+  "navalOther": "その他のチャレンジ",
+  "navalMobilePeek": "横画面タッチ操作プレビュー",
+  "navalCapDispatch": "タッチ操作での艦隊派遣",
+  "navalCapMenu": "現在のメインメニュー",
+  "navalGalleryText": "開発版の画面です。タッチ操作はモバイルレイアウトのシミュレーション、地図・メニュー・造船所は共通 UI のプレビューです。すべてが実機撮影ではありません。"
+});
+
+Object.assign(translations["ko"], {
+  "navalModes": "캠페인 살펴보기",
+  "navalMain": "메인 캠페인",
+  "navalOther": "기타 도전",
+  "navalMobilePeek": "가로 화면 터치 조작 미리보기",
+  "navalCapDispatch": "터치 함대 파견",
+  "navalCapMenu": "현재 메인 메뉴",
+  "navalGalleryText": "개발 빌드 화면입니다. 터치 조작은 모바일 레이아웃 시뮬레이션이며 지도, 메뉴, 조선소는 공통 UI 미리보기입니다. 모두 실제 휴대폰에서 캡처한 것은 아닙니다."
+});
+
+Object.assign(translations["es"], {
+  "navalModes": "Explora la campaña",
+  "navalMain": "Campaña principal",
+  "navalOther": "Otros desafíos",
+  "navalMobilePeek": "Vista previa de controles táctiles en horizontal",
+  "navalCapDispatch": "Despliegue táctil de la flota",
+  "navalCapMenu": "Menú principal actual",
+  "navalGalleryText": "Capturas de desarrollo: los controles táctiles muestran un diseño móvil simulado; el mapa, el menú y el astillero son interfaces compartidas. No todas proceden de un teléfono físico."
+});
+
+Object.assign(translations["pt-BR"], {
+  "navalModes": "Explore a campanha",
+  "navalMain": "Campanha principal",
+  "navalOther": "Outros desafios",
+  "navalMobilePeek": "Prévia de controles por toque na horizontal",
+  "navalCapDispatch": "Envio de frota por toque",
+  "navalCapMenu": "Menu principal atual",
+  "navalGalleryText": "Imagens de desenvolvimento: os controles por toque mostram um layout móvel simulado; mapa, menu e estaleiro são interfaces compartilhadas. Nem todas foram capturadas em um celular físico."
+});
