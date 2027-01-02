@@ -74,7 +74,7 @@ all('.trailer').forEach(link => link.onclick = e => {
   film.showModal();
   video.play().catch(() => { /* Native playback controls remain available. */ });
 });
-film.onclose = () => video.pause();
+if (film && video) film.onclose = () => video.pause();
 
 const steps = all('.step');
 const slides = all('.stage a');
